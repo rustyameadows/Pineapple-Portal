@@ -1,8 +1,9 @@
 <style>
   .generated-template--packet-sheet {
     gap: 8px;
-    font-size: 12px;
-    line-height: 14.4px;
+    overflow-wrap: anywhere;
+    font-size: var(--pdf-body-size);
+    line-height: 1.2;
     background: var(--color-white, #ffffff);
     color: #5b4639;
     --generated-document-content-padding-x: 0.7in;
@@ -58,10 +59,10 @@
     background: #bea075;
     color: #5a4330;
     font-family: var(--font-family-body, "BaskervilleNo2", "Times New Roman", serif);
-    font-size: 11px;
+    font-size: var(--pdf-label-size);
     font-weight: 600;
     letter-spacing: 1.25px;
-    line-height: 15px;
+    line-height: 1.25;
     text-transform: uppercase;
   }
 
@@ -86,10 +87,10 @@
     padding: 5px 6px;
     background: #f4f1ed;
     color: #5b4639;
-    font-size: 11px;
+    font-size: var(--pdf-label-size);
     font-weight: 700;
     letter-spacing: 1px;
-    line-height: 15px;
+    line-height: 1.25;
     text-transform: uppercase;
   }
 
@@ -112,8 +113,8 @@
   .generated-template.generated-template--packet-sheet .generated-template--packet-sheet__rich-text p,
   .generated-template.generated-template--packet-sheet .generated-template--packet-sheet__rich-text li {
     margin: 0;
-    font-size: 12px;
-    line-height: 13.5px;
+    font-size: var(--pdf-body-size);
+    line-height: 1.15;
     color: #5f4836;
   }
 
@@ -143,13 +144,13 @@
 
   .generated-template.generated-template--packet-sheet p.generated-template--packet-sheet__text {
     margin: 0;
-    font-size: 12px;
-    line-height: 13.5px;
+    font-size: var(--pdf-body-size);
+    line-height: 1.15;
     color: #5f4836;
   }
 
   .generated-template.generated-template--packet-sheet p.generated-template--packet-sheet__text.generated-template--packet-sheet__text--event-card {
-    line-height: 16px;
+    line-height: 1.3;
   }
 
   .generated-template--packet-sheet__text strong {
@@ -221,8 +222,8 @@
     border-left: 1px solid rgba(0, 0, 0, 0.06);
     border-right: 1px solid rgba(0, 0, 0, 0.06);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    font-size: 12px;
-    line-height: 14.4px;
+    font-size: var(--pdf-body-size);
+    line-height: 1.2;
     color: #7a6551;
     font-style: italic;
   }

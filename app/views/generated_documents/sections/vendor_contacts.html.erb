@@ -22,8 +22,8 @@
     padding: 0.04in 0.06in;
     border: 1px solid rgba(0, 0, 0, 0.06);
     vertical-align: top;
-    font-size: 12px;
-    line-height: 14px;
+    font-size: var(--pdf-body-size);
+    line-height: 1.15;
     color: #5f4836;
   }
 
@@ -31,22 +31,29 @@
     background: #bea075;
     color: #5a4330;
     font-family: var(--font-family-body, "BaskervilleNo2", "Times New Roman", serif);
-    font-size: 11px;
+    font-size: var(--pdf-label-size);
     font-weight: 600;
     letter-spacing: 1.25px;
   }
 
+  .generated-template--vendor-contacts__group tr {
+    break-inside: avoid;
+  }
+
   .generated-template--vendor-contacts__category {
-    width: 14%;
+    width: 18%;
   }
 
   .generated-template--vendor-contacts__vendor {
-    width: 22%;
+    width: 21%;
     font-weight: 600;
   }
 
+  .generated-template--vendor-contacts__contact-col {
+    width: 20%;
+  }
+
   .generated-template--vendor-contacts__contacts-cell {
-    width: 40%;
     padding: 0 !important;
   }
 
@@ -73,12 +80,10 @@
 
   .generated-template--vendor-contacts__phone {
     border-left: 1px solid rgba(0, 0, 0, 0.06);
-    white-space: nowrap;
   }
 
   .generated-template--vendor-contacts__team-meals {
-    width: 24%;
-    overflow-wrap: anywhere;
+    width: 21%;
   }
 
   .generated-template--vendor-contacts__team-meals .generated-template--packet-sheet__rich-text {
@@ -96,6 +101,12 @@
   <%= render "generated_documents/sections/page_header", segment: @segment %>
 
   <table class="generated-template--vendor-contacts__table">
+    <colgroup>
+      <col class="generated-template--vendor-contacts__category">
+      <col class="generated-template--vendor-contacts__vendor">
+      <col span="2" class="generated-template--vendor-contacts__contact-col">
+      <col class="generated-template--vendor-contacts__team-meals">
+    </colgroup>
     <thead>
       <tr>
         <th>Category</th>

@@ -30,7 +30,7 @@
     display: grid;
     gap: 0.16rem;
     line-height: 1.18;
-    font-size: 0.86rem;
+    font-size: var(--pdf-body-size);
     color: var(--color-dark-brown, #3f2211);
   }
 
@@ -120,14 +120,14 @@
     padding: 7px 0 6px 6px;
     background: var(--color-sand, #f3e4d2);
     border: none;
-    font-size: 12px;
-    line-height: 12px;
+    font-size: var(--pdf-label-size);
+    line-height: 1.2;
     letter-spacing: 1px;
   }
 
   .generated-template--text-page__content .generated-text-columns .generated-text-column > h3 {
     padding: 5px 0 4px 6px;
-    font-size: 14px;
+    font-size: var(--pdf-body-size);
     letter-spacing: 1px;
   }
 
@@ -169,13 +169,13 @@
   }
 
   .generated-template--text-page__content > p {
-    font-size: 14px;
+    font-size: var(--pdf-body-size);
     line-height: 17px;
     padding: 6px 4px 8px 4px;
   }
 
   .generated-template--text-page__content .generated-text-columns .generated-text-column > p {
-    font-size: 14px;
+    font-size: var(--pdf-body-size);
     line-height: 17px;
     padding: 6px 4px 8px 4px;
   }

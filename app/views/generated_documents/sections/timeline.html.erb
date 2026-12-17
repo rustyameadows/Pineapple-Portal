@@ -6,9 +6,17 @@
 <style>
   .generated-template--timeline {
     gap: 8px;
-    font-size: 10px;
+    font-size: var(--pdf-note-size);
     --generated-document-content-padding-x: 0.7in;
     --generated-document-content-padding-top: 0.28in;
+  }
+
+  .generated-template--timeline tr {
+    break-inside: avoid;
+  }
+
+  .generated-template--timeline__date-row {
+    break-after: avoid;
   }
 
   .generated-template--timeline table td:nth-child(1) {
@@ -16,7 +24,7 @@
   }
 
 .generated-template--timeline__note {
-  font-size: 10px;
+  font-size: var(--pdf-note-size);
   color: #5b4639;
   font-style: italic;
 }
@@ -24,15 +32,15 @@
 .generated-template.generated-template--timeline .generated-template--timeline__table th,
 .generated-template.generated-template--timeline .generated-template--timeline__table td {
   padding: 3px 6px !important;
-  line-height: 13.5px;
-  font-size: 12px;
+  line-height: 1.15;
+  font-size: var(--pdf-body-size);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   vertical-align: top;
 }
 
 .generated-template.generated-template--timeline .generated-template--timeline__date-row td {
   background: #f4f1ed;
-  font-size: 10px;
+  font-size: var(--pdf-note-size);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #5b4639;
@@ -41,31 +49,31 @@
 }
 
 .generated-template--timeline table {
-  font-size: 12px;
+  font-size: var(--pdf-body-size);
   margin-top: 0;
 }
 
 .generated-template.generated-template--timeline .generated-template__muted {
   margin: 0;
-  font-size: 12px;
-  line-height: 13.5px;
+  font-size: var(--pdf-body-size);
+  line-height: 1.15;
 }
 
-.generated-template--timeline table thead th {
-  font-size: 11px;
+.generated-template.generated-template--timeline .generated-template--timeline__table thead th {
+  font-size: var(--pdf-label-size);
   letter-spacing: 0.12em;
   background: #bea075;
   color: #5a4330;
   font-weight: 600;
   text-transform: uppercase;
   padding: 0.03in 0.06in !important;
-  line-height: 15px;
+  line-height: 1.25;
 }
 
 .generated-template--timeline__notes {
   display: block;
   margin-top: 2px;
-  font-size: 10px;
+  font-size: var(--pdf-note-size);
   line-height: 1.25;
   color: #4b5563;
 }

@@ -80,6 +80,8 @@ class VendorContactsSectionTest < ActionView::TestCase
     render template: "generated_documents/sections/vendor_contacts", locals: { render_base_styles: false }
 
     fragment = Nokogiri::HTML.fragment(rendered)
+    assert_select "colgroup col.generated-template--vendor-contacts__contact-col[span='2']", count: 1
+    assert_select "table.generated-template--vendor-contacts__table thead th", count: 5
     rows = fragment.css("table.generated-template--vendor-contacts__table > tbody.generated-template--vendor-contacts__group > tr")
 
     assert_select ".generated-template--vendor-contacts", count: 1

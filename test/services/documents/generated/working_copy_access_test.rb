@@ -95,6 +95,37 @@ module Documents
         end
       end
 
+      test "a shared template change queues one refresh on access and keeps the old PDF available" do
+        @source.update!(
+          render_hash: SegmentHasher.call(@source),
+          cached_pdf_key: "segments/notes.pdf",
+          cached_pdf_generated_at: Time.current,
+          cached_page_count: 1,
+          cached_file_size: 64
+        )
+        @document.update!(
+          working_storage_uri: "documents/working.pdf",
+          working_manifest_hash: PacketManifest.new(definition_document: @document).call.manifest_hash,
+          working_rendered_at: Time.current,
+          working_status: Document::WORKING_STATUSES[:fresh]
+        )
+
+        access = WorkingCopyAccess.new(definition_document: @document)
+        queued = []
+        RunDocumentBuildJob.stub :perform_later, ->(id) { queued << id } do
+          assert access.call.fresh?
+          assert_empty queued
+
+          DocumentSegment.stub :shared_pdf_template_version, "next-template" do
+            result = access.call
+            assert result.refreshing?
+            assert_equal "documents/working.pdf", result.working_storage_uri
+            assert access.call.refreshing?
+            assert_equal 1, queued.size
+          end
+        end
+      end
+
       test "replacement uploaded pdf makes existing live copy stale on access" do
         logical_id = SecureRandom.uuid
         original_pdf = create_uploaded_pdf(version: 1, logical_id: logical_id, title: "Design Deck")
