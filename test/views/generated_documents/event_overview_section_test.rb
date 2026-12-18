@@ -150,6 +150,19 @@ class EventOverviewSectionTest < ActionView::TestCase
     assert_no_match(/Legacy Event Vendor Name|legacy-event-handle/, rendered)
   end
 
+  test "shows the planning company first when all planners are supporting" do
+    event_team_members(:one).update!(lead_planner: false)
+    assert @event.planner_team_members.any?
+    refute @event.planner_team_members.exists?(lead_planner: true)
+
+    render template: "generated_documents/sections/event_overview", locals: { render_base_styles: false }
+
+    rows = css_select(".generated-template--event-overview__social-media-row")
+    assert_equal [ "Pineapple Productions", "Sunshine Catering", "Bright Lights Production" ],
+                 rows.map { |row| row.at_css(".generated-template--event-overview__social-media-company").text.strip }
+    assert_equal "@pineappleprodc", rows.first.at_css(".generated-template--event-overview__social-media-handle").text.strip
+  end
+
   test "does not duplicate the real planning company in social media rows" do
     planning_company = global_vendors(:pineapple_productions)
     planning_company.update!(
@@ -201,7 +214,7 @@ class EventOverviewSectionTest < ActionView::TestCase
     assert_no_match(/generated-template--packet-sheet__text--label">Vendor<\/p>/, rendered)
   end
 
-  test "shows empty states when planner and vendor data are missing" do
+  test "shows the planning company even without planners or other vendors" do
     empty_event = Event.create!(name: "Quiet Event")
 
     @event = empty_event
@@ -214,7 +227,9 @@ class EventOverviewSectionTest < ActionView::TestCase
     assert_select ".generated-template--packet-sheet__section-title", text: "Social Media Handles"
     assert_select ".generated-template--packet-sheet__empty", text: /No milestone items are available/
     assert_select ".generated-template--packet-sheet__empty", text: /No venue addresses are available/
-    assert_select ".generated-template--packet-sheet__empty", text: /No social media handles are available/
+    assert_select ".generated-template--event-overview__social-media-row", count: 1
+    assert_select ".generated-template--event-overview__social-media-company", text: "Pineapple Productions"
+    assert_select ".generated-template--event-overview__social-media-handle", text: "@pineappleprodc"
     assert_select ".generated-template--event-overview__guest-count", count: 0
     assert_select ".generated-template--packet-sheet__text--label", text: "Host", count: 0
     assert_select ".generated-template--packet-sheet__text--label", text: "Attire", count: 0

@@ -194,21 +194,6 @@ module GeneratedDocumentsHelper
     end
   end
 
-  def generated_event_overview_planners(event)
-    event.planner_team_members.includes(:user).ordered_for_display.filter_map do |member|
-      user = member.user
-      next unless user
-
-      {
-        lead: member.lead_planner?,
-        name: user.name.to_s.strip,
-        title: user.title.to_s.strip.presence,
-        email: user.display_email.to_s.strip.presence,
-        phone: user.phone_number.to_s.strip.presence
-      }
-    end
-  end
-
   def generated_event_overview_timeline(event)
     generated_wedding_party_reference_milestones(event)
   end
@@ -248,10 +233,9 @@ module GeneratedDocumentsHelper
 
   def generated_event_overview_social_media_rows(event)
     rows = []
-    lead_planner = generated_event_overview_planners(event).find { |planner| planner[:lead] }
     planning_company = Vendors::PlanningCompany.global_vendor_for(event)
 
-    if lead_planner
+    if planning_company
       rows << {
         label: "Planning, Design & Coordination",
         company_name: planning_company.name.to_s.strip,
